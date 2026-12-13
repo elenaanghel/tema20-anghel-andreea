@@ -34,3 +34,15 @@
             HAPIFY_USER: ${{ secrets.HAPIFY_USER }}
             HAPIFY_PASSWORD: ${{ secrets.HAPIFY_PASSWORD }}
           run: mvn clean test
+
+        - name: Upload test reports
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: test-reports
+            path: |
+              target/surefire-reports/
+              target/failsafe-reports/
+              target/cucumber-reports/
+            if-no-files-found: warn
+            retention-days: 14
