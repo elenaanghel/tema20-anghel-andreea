@@ -12,7 +12,7 @@
     <version>1.0-SNAPSHOT</version>
 
     <name>HapifyMe API Testing</name>
-    <description>API Automation Testing using REST Assured and TestNG</description>
+    <description>API Automation Testing using REST Assured, Cucumber, JUnit and TestNG</description>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
@@ -21,14 +21,42 @@
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
+        <cucumber.version>7.20.1</cucumber.version>
         <rest-assured.version>5.5.6</rest-assured.version>
         <testng.version>7.11.0</testng.version>
+        <junit.version>4.13.2</junit.version>
         <jackson.version>2.20.1</jackson.version>
         <awaitility.version>4.3.0</awaitility.version>
         <javafaker.version>1.0.2</javafaker.version>
     </properties>
 
     <dependencies>
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.codeborne</groupId>
+            <artifactId>selenide</artifactId>
+            <version>7.19.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
 
         <dependency>
             <groupId>io.rest-assured</groupId>
@@ -83,11 +111,10 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
                 <configuration>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>
-                            src/test/resources/testng.xml
-                        </suiteXmlFile>
-                    </suiteXmlFiles>
+                    <includes>
+                        <include>**/TestRunner.java</include>
+                        <include>**/*Test.java</include>
+                    </includes>
                 </configuration>
             </plugin>
 
