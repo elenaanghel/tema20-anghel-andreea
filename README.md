@@ -1,4 +1,4 @@
-[![CI/CD](https://github.com/elenaanghel/tema20-anghel-andreea/actions/workflows/ci.yml/badge.svg)](https://github.com/elenaanghel/tema20-anghel-andreea/actions/workflows/ci.yml)
+[![CI/CD](https://github.com/elenaanghel/tema20-anghel-andreea/actions/workflows/maven-test.yml/badge.svg)](https://github.com/elenaanghel/tema20-anghel-andreea/actions/workflows/maven-test.yml)
 HapifyMe Automation Testing - Anghel Andreea Elena
 
 Descrierea proiectului
